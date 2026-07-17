@@ -41,22 +41,7 @@
 
   .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
 
-  /* faint schema-grid backdrop */
-  body{
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 64px 64px;
-    background-attachment: fixed;
-    background-position: -1px -1px;
-  }
-  body::before{
-    content:"";
-    position: fixed; inset:0;
-    background: radial-gradient(ellipse 900px 500px at 50% -10%, rgba(255,176,32,0.07), transparent 60%);
-    pointer-events: none;
-    z-index: 0;
-  }
+  /* body kept flat — grid backdrop removed */
 
   /* ---------- nav ---------- */
   nav{
@@ -219,7 +204,9 @@
     font-family:'IBM Plex Mono',monospace; font-size: 11px; color: var(--paper);
     background: rgba(255,255,255,0.03); border: 1px solid var(--line);
     padding: 4px 8px; border-radius: var(--radius);
+    transition: border-color .15s, color .15s;
   }
+  .tags a span:hover{ border-color: var(--amber-dim); color: var(--amber); }
   .conn-label{
     position: absolute; left: 58px; top: -2px;
     font-family:'IBM Plex Mono',monospace; font-size: 10px; color: var(--paper-dim);
@@ -247,6 +234,87 @@
   }
   .er-diagram svg{ width: 100%; height: auto; display:block; }
   .er-caption{ margin-top: 14px; font-family:'IBM Plex Mono',monospace; font-size: 10.5px; color: var(--paper-dim); }
+
+  /* reference architecture diagram */
+  .arch-diagram{
+    border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius);
+    padding: 22px 24px; margin: 34px 0;
+  }
+  .arch-diagram svg{ width:100%; height:auto; display:block; }
+  .arch-caption{ margin-top: 14px; font-family:'IBM Plex Mono',monospace; font-size: 10.5px; color: var(--paper-dim); }
+  .arch-caption b{ color: var(--amber); font-weight: 500; }
+
+  /* per-feature checklist */
+  .checklist{
+    list-style:none; margin: 0; padding:0;
+    display:grid; grid-template-columns: 1fr 1fr; gap: 0 28px;
+  }
+  @media (max-width: 640px){ .checklist{ grid-template-columns: 1fr; } }
+  .checklist li{
+    display:flex; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--paper-dim);
+  }
+  .checklist li:nth-child(1), .checklist li:nth-child(2){ border-top:none; }
+  .checklist li b{
+    font-family:'IBM Plex Mono',monospace; color: var(--amber); font-weight: 500;
+    min-width: 20px; font-size: 12px;
+  }
+  .checklist li span{ color: var(--paper); }
+
+  /* ---------- system design: request trace ---------- */
+  .trace{
+    border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius);
+    padding: 22px 24px; margin-bottom: 34px;
+  }
+  .trace-head{
+    display:flex; justify-content: space-between; align-items:baseline;
+    margin-bottom: 16px; font-size: 12px; color: var(--paper-dim);
+  }
+  .trace-head span.tag{ color: var(--amber); }
+  .trace-row{
+    display:grid; grid-template-columns: 22px 150px 1fr;
+    gap: 14px; padding: 8px 0 8px 4px;
+    border-left: 1px dotted var(--line);
+    font-size: 13px;
+    position: relative;
+  }
+  .trace-row .n{
+    font-family:'IBM Plex Mono',monospace; font-size: 11px; color: var(--amber);
+    position: relative; left: -12px; top: 1px;
+    background: var(--panel);
+  }
+  .trace-row .box{ color: var(--paper); font-family:'IBM Plex Mono',monospace; font-size: 12.5px; }
+  .trace-row .job{ color: var(--paper-dim); }
+  .trace-row:last-child{ border-left: 1px dotted transparent; }
+  .trace-foot{
+    margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--paper-dim);
+  }
+  .trace-foot b{ color: var(--amber); }
+
+  /* building-block table reuses table.verdict styles */
+
+  /* stage progression */
+  .stages{ display:grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 30px; }
+  @media (max-width: 700px){ .stages{ grid-template-columns: 1fr 1fr; } }
+  .stage-card{
+    border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius);
+    padding: 16px 16px 18px; position: relative;
+  }
+  .stage-card::after{
+    content:"→"; position:absolute; right: -19px; top: 50%; transform: translateY(-50%);
+    color: var(--amber-dim); font-size: 13px;
+  }
+  .stage-card:last-child::after{ content:""; }
+  @media (max-width: 700px){ .stage-card::after{ display:none; } }
+  .stage-num{ font-family:'IBM Plex Mono',monospace; font-size: 10.5px; color: var(--amber); margin-bottom: 8px; }
+  .stage-title{ font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  .stage-desc{ font-size: 12px; color: var(--paper-dim); }
+  .stage-note{
+    font-size: 11px; color: var(--paper-dim); margin-top: 34px; padding-top: 16px;
+    border-top: 1px dashed var(--line);
+  }
+  .stage-note b{ color: var(--amber); font-family:'IBM Plex Mono',monospace; font-weight: 500; }
 
   /* ---------- sequence timeline ---------- */
   .timeline{ display:flex; flex-direction:column; gap: 0; }
@@ -300,6 +368,7 @@
       <a href="#coverage">coverage</a>
       <a href="#phases">phases</a>
       <a href="#companion">db-design</a>
+      <a href="#system-design">system-design</a>
       <a href="#sequence">sequence</a>
     </div>
     <div class="phase-indicator mono">PHASE <b>1</b> / 7</div>
@@ -417,7 +486,9 @@
           </div>
           <p class="phase-desc">Every real SaaS has a queue. This is the layer that makes the backend behave like production infrastructure, not a CRUD demo.</p>
           <div class="tags">
-            <span>BullMQ queues</span><span>Socket.IO</span><span>Transactional email</span><span>Image / video pipeline</span><span>SQL awareness</span><span>Search</span><span>Scaling patterns</span>
+            <span>BullMQ queues</span><span>Socket.IO</span><span>Transactional email</span><span>Image / video pipeline</span><span>Search</span>
+            <a href="#companion" style="text-decoration:none;"><span>SQL awareness ↳ db-design.md</span></a>
+            <a href="#system-design" style="text-decoration:none;"><span>Scaling patterns ↳ system-design.md</span></a>
           </div>
         </div>
       </div>
@@ -474,8 +545,8 @@
 <section id="companion">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <div class="section-num mono">03</div>
-      <h2 class="section-title">Companion guide</h2>
+      <div class="section-num mono">03a</div>
+      <h2 class="section-title">Companion guide — the data layer</h2>
       <p class="section-desc">Phase 4's SQL awareness and the course's Section 12 both lean on the same skill: modelling data before writing a single schema.</p>
     </div>
 
@@ -541,10 +612,163 @@
   </div>
 </section>
 
+<section id="system-design">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="section-num mono">03b</div>
+      <h2 class="section-title">Companion guide — the bigger machine</h2>
+      <p class="section-desc">database-design.md decided what the app remembers. This one zooms out: every box a request passes through between the browser and MongoDB, and how the architecture is allowed to grow.</p>
+    </div>
+
+    <div class="trace" data-reveal>
+      <div class="trace-head">
+        <span>request_trace.log — POST /api/tasks</span>
+        <span class="tag mono">~100–300ms round trip</span>
+      </div>
+      <div class="trace-row"><span class="n">1</span><span class="box">DNS + TLS</span><span class="job">app.teamtasks.com resolves, HTTPS handshake completes</span></div>
+      <div class="trace-row"><span class="n">2</span><span class="box">NGINX</span><span class="job">terminates SSL, forwards to Node on :3000</span></div>
+      <div class="trace-row"><span class="n">3</span><span class="box">Express middleware</span><span class="job">rate limit → auth (session/JWT) → tenant scoping</span></div>
+      <div class="trace-row"><span class="n">4</span><span class="box">MongoDB</span><span class="job">insert the task document — with orgId, the tenant key</span></div>
+      <div class="trace-row"><span class="n">5</span><span class="box">Redis</span><span class="job">invalidate the cached task board for this project</span></div>
+      <div class="trace-row"><span class="n">6</span><span class="box">Queue</span><span class="job">enqueue "email the assignee" — the handler doesn't wait for it</span></div>
+      <div class="trace-row"><span class="n">7</span><span class="box">Browser</span><span class="job">receives 201 Created</span></div>
+      <div class="trace-foot">The database is the only box that remembers. <b>Everything else can be wiped and restarted with no data loss</b> — this is why stateless app servers is the single most important scaling idea.</div>
+    </div>
+
+    <table class="verdict" data-reveal>
+      <thead><tr><th>Block</th><th>Job</th><th>Course</th></tr></thead>
+      <tbody>
+        <tr><td class="area">Reverse proxy (NGINX)</td><td class="note">SSL termination, routing, later: load balancing</td><td class="note mono">Sec 20</td></tr>
+        <tr><td class="area">App server (Node/Express)</td><td class="note">business logic — must be stateless</td><td class="note mono">Sec 11, 23</td></tr>
+        <tr><td class="area">Cache (Redis)</td><td class="note">remembers expensive answers so the DB isn't asked twice</td><td class="note mono">Sec 16</td></tr>
+        <tr><td class="area">Object storage (S3)</td><td class="note">avatars, attachments — never the DB or local disk</td><td class="note mono">Sec 18</td></tr>
+        <tr><td class="area">Queue + workers (BullMQ)</td><td class="note">work the user shouldn't wait for: email, exports, resizing</td><td class="note mono">Phase 4</td></tr>
+        <tr><td class="area">Observability</td><td class="note">finds problems before users tweet about them</td><td class="note mono">Sec 22, Phase 6</td></tr>
+      </tbody>
+    </table>
+
+    <div class="arch-diagram" data-reveal>
+      <svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+        <style>
+          .a-box{ fill:#0F1512; stroke:#3A4740; stroke-width:1; }
+          .a-text{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; fill:#EDE7D8; }
+          .a-sub{ font-family:'IBM Plex Mono',monospace; font-size:7.5px; fill:#93998f; }
+          .a-line{ stroke:#3A4740; stroke-width:1; fill:none; }
+          .a-dash{ stroke:#7A5A1E; stroke-width:1; fill:none; stroke-dasharray:3,3; }
+          .a-label{ font-family:'IBM Plex Mono',monospace; font-size:7.5px; fill:#FFB020; }
+        </style>
+
+        <!-- solid connections -->
+        <line class="a-line" x1="80" y1="70" x2="80" y2="100"/>
+        <line class="a-line" x1="80" y1="45" x2="200" y2="45"/>
+        <line class="a-line" x1="80" y1="130" x2="200" y2="130"/>
+        <line class="a-line" x1="290" y1="130" x2="330" y2="130"/>
+        <line class="a-line" x1="360" y1="115" x2="360" y2="70"/>
+        <line class="a-line" x1="360" y1="150" x2="360" y2="195"/>
+        <line class="a-line" x1="360" y1="115" x2="440" y2="115" />
+        <line class="a-line" x1="440" y1="115" x2="440" y2="70"/>
+
+        <!-- dashed: enqueue / webhook / observability -->
+        <line class="a-dash" x1="360" y1="145" x2="360" y2="200" transform="translate(0,0)"/>
+        <line class="a-dash" x1="330" y1="150" x2="330" y2="220"/>
+        <line class="a-dash" x1="330" y1="220" x2="390" y2="220"/>
+        <line class="a-dash" x1="440" y1="220" x2="440" y2="240"/>
+        <line class="a-dash" x1="440" y1="240" x2="390" y2="240"/>
+        <line class="a-dash" x1="520" y1="130" x2="380" y2="130"/>
+        <line class="a-dash" x1="330" y1="255" x2="270" y2="255"/>
+        <line class="a-dash" x1="270" y1="255" x2="270" y2="145"/>
+
+        <text class="a-label" x="86" y="41">static files</text>
+        <text class="a-label" x="86" y="126">/api/* https</text>
+        <text class="a-label" x="296" y="126">1+ instances</text>
+        <text class="a-label" x="368" y="180">enqueue</text>
+        <text class="a-label" x="443" y="20">webhooks</text>
+        <text class="a-label" x="225" y="252">observability</text>
+
+        <!-- nodes -->
+        <rect class="a-box" x="20" y="53" width="60" height="34" rx="2"/>
+        <text class="a-text" x="27" y="73">BROWSER</text>
+        <text class="a-sub" x="27" y="82">React SPA</text>
+
+        <rect class="a-box" x="200" y="28" width="70" height="34" rx="2"/>
+        <text class="a-text" x="216" y="48">CDN</text>
+        <text class="a-sub" x="209" y="57">CloudFront+S3</text>
+
+        <rect class="a-box" x="200" y="113" width="70" height="34" rx="2"/>
+        <text class="a-text" x="217" y="133">NGINX</text>
+
+        <rect class="a-box" x="330" y="113" width="90" height="34" rx="2"/>
+        <text class="a-text" x="342" y="130">EXPRESS</text>
+        <text class="a-sub" x="336" y="140">stateless</text>
+
+        <rect class="a-box" x="405" y="53" width="70" height="34" rx="2"/>
+        <text class="a-text" x="420" y="73">MONGODB</text>
+
+        <rect class="a-box" x="325" y="195" width="70" height="34" rx="2"/>
+        <text class="a-text" x="340" y="215">REDIS</text>
+
+        <rect class="a-box" x="405" y="195" width="70" height="34" rx="2"/>
+        <text class="a-text" x="428" y="215">S3</text>
+
+        <rect class="a-box" x="325" y="238" width="70" height="30" rx="2"/>
+        <text class="a-text" x="337" y="257">WORKER</text>
+
+        <rect class="a-box" x="240" y="238" width="80" height="30" rx="2"/>
+        <text class="a-text" x="248" y="257">EMAIL PROV.</text>
+
+        <rect class="a-box" x="500" y="113" width="70" height="34" rx="2"/>
+        <text class="a-text" x="514" y="130">STRIPE</text>
+      </svg>
+      <div class="arch-caption">fig. 2 — reference architecture at launch. <b>solid</b> = request path, <b>dashed</b> = enqueued jobs / webhooks / metrics. Fits on ~$20–40/mo of infrastructure.</div>
+    </div>
+
+    <div class="stages" data-reveal>
+      <div class="stage-card">
+        <div class="stage-num">STAGE 0</div>
+        <div class="stage-title">One box</div>
+        <div class="stage-desc">Everything on a single EC2 / Render instance. Comfortably serves thousands of users. This is exactly Sec 20.</div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-num">STAGE 1</div>
+        <div class="stage-title">Split by role</div>
+        <div class="stage-desc">Worker moves to its own instance so a heavy job can't starve web requests. Managed Redis, a staging env.</div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-num">STAGE 2</div>
+        <div class="stage-title">Horizontal scaling</div>
+        <div class="stage-desc">N app servers behind the load balancer — free, because servers stayed stateless. Sockets need a Redis backplane.</div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-num">STAGE 3</div>
+        <div class="stage-title">Targeted surgery</div>
+        <div class="stage-desc">Read replicas, sharding, extracting one hot service — triggered by a measured bottleneck, never imagination.</div>
+      </div>
+    </div>
+    <div class="stage-note">Design for the stage you're at, plus roughly one step of headroom — not more. A well-structured monolith with a separate worker is correct for approximately every solo-founder SaaS. <b>Premature microservices</b> is mistake #8 from the database guide, wearing a different hat.</div>
+
+    <div class="section-head" data-reveal style="margin-top:50px;">
+      <h2 class="section-title" style="font-size:19px;">The per-feature checklist</h2>
+      <p class="section-desc">Architecture isn't a diagram drawn once — it's this walk, done for every new feature. Eight boxes, every time.</p>
+    </div>
+    <ul class="checklist" data-reveal>
+      <li><b>01</b><span>Data</span> — new entities, tenant key present, indexes for the new queries</li>
+      <li><b>02</b><span>Request path</span> — auth + role checks, rate limits, input validation</li>
+      <li><b>03</b><span>Slow work</span> — anything over ~500ms or failure-prone goes to a queue job</li>
+      <li><b>04</b><span>Storage</span> — files to S3 via signed URLs, never through your server</li>
+      <li><b>05</b><span>Caching</span> — does this write invalidate anything already cached?</li>
+      <li><b>06</b><span>Real-time</span> — should other viewers see it appear live? (Socket.IO)</li>
+      <li><b>07</b><span>Billing</span> — is it plan-gated? (entitlements, Phase 5)</li>
+      <li><b>08</b><span>Observability</span> — will you know if it breaks?</li>
+    </ul>
+
+    <a class="file-link mono" href="#" onclick="return false;">↳ system-design.md — reference architecture, staged scaling, per-feature design checklist</a>
+  </div>
+</section>
+
 <section id="sequence">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <div class="section-num mono">04</div>
+      <div class="section-num mono">05</div>
       <h2 class="section-title">Suggested sequencing</h2>
     </div>
     <div class="timeline" data-reveal>
@@ -572,7 +796,7 @@
 <footer>
   <div class="wrap">
     <span class="mono">roadmap.schema · rev. 2026-07</span>
-    <span class="mono">syllabus.md + database-design.md</span>
+    <span class="mono">syllabus.md + database-design.md + system-design.md</span>
   </div>
 </footer>
 
